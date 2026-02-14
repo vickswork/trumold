@@ -1,0 +1,387 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 255, 255, 255;
+  --font-nakamoto: 'Nakamoto', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Do NOT set overflow-x: hidden on html or body — it breaks position: sticky for descendants.
+   Horizontal scroll is contained via max-width and per-page layout instead. */
+html,
+body {
+  max-width: 100vw;
+}
+
+body {
+  -webkit-overflow-scrolling: touch;
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  font-family: 'Nakamoto', system-ui, -apple-system, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .font-nakamoto {
+    font-family: var(--font-nakamoto);
+  }
+  /* Premium B2B text gradient (dark slate → deep blue) */
+  .text-gradient-slate-blue {
+    background: linear-gradient(135deg, #334155 0%, #1e3a5f 50%, #1e40af 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Minimal grid background – light lines on white */
+  .bg-grid-minimal {
+    background-color: #fff;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  /* Premium enterprise SaaS: glass card – deep charcoal + blur + subtle border */
+  .glass-fintech {
+    background: rgba(18, 18, 20, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .glass-fintech:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+      0 12px 24px -8px rgba(0, 0, 0, 0.35);
+  }
+  /* High-end SaaS card: gradient border wrapper + inner glass */
+  .card-saas-outer {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+    padding: 1px;
+    border-radius: 0.75rem;
+    transition: transform 0.2s ease;
+  }
+  .card-saas-outer:hover {
+    transform: translateY(-4px);
+  }
+  .card-saas-inner {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: calc(0.75rem - 1px);
+    height: 100%;
+  }
+  /* Bento card: glass, top-edge highlight only, dashboard style */
+  .bento-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0.75rem;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+  }
+  /* Scroll-linked: cards follow smoothed progress (no transition = 1:1 with lerped value) */
+  .bento-scroll {
+    will-change: transform, opacity;
+  }
+  .bento-progress-1.bento-scroll { opacity: var(--bento-p1, 0); }
+  .bento-progress-2.bento-scroll { opacity: var(--bento-p2, 0); }
+  .bento-progress-3.bento-scroll { opacity: var(--bento-p3, 0); }
+  .bento-progress-4.bento-scroll { opacity: var(--bento-p4, 0); }
+  .bento-progress-1.bento-from-left.bento-scroll { transform: translateX(calc((1 - var(--bento-p1, 0)) * -80px)); }
+  .bento-progress-1.bento-from-right.bento-scroll { transform: translateX(calc((1 - var(--bento-p1, 0)) * 80px)); }
+  .bento-progress-2.bento-from-left.bento-scroll { transform: translateX(calc((1 - var(--bento-p2, 0)) * -80px)); }
+  .bento-progress-2.bento-from-right.bento-scroll { transform: translateX(calc((1 - var(--bento-p2, 0)) * 80px)); }
+  .bento-progress-3.bento-from-left.bento-scroll { transform: translateX(calc((1 - var(--bento-p3, 0)) * -80px)); }
+  .bento-progress-3.bento-from-right.bento-scroll { transform: translateX(calc((1 - var(--bento-p3, 0)) * 80px)); }
+  .bento-progress-4.bento-from-left.bento-scroll { transform: translateX(calc((1 - var(--bento-p4, 0)) * -80px)); }
+  .bento-progress-4.bento-from-right.bento-scroll { transform: translateX(calc((1 - var(--bento-p4, 0)) * 80px)); }
+  .bento-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.1);
+  }
+  .bento-card .bento-icon-wrap {
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+  .bento-card:hover .bento-icon-wrap {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.25));
+  }
+  /* 40x40 glass square for icon (top-left) */
+  .bento-icon-glass {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bento-icon-glow {
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.2));
+  }
+  .bento-card:hover .bento-icon-glow {
+    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.3));
+  }
+  /* Data string: almost invisible */
+  .bento-data-string {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.03;
+    font-family: ui-monospace, monospace;
+    font-size: 0.65rem;
+    line-height: 1.2;
+    word-break: break-all;
+    padding: 1rem 1.25rem;
+  }
+  /* Bento title: 24px, pure white */
+  .bento-title {
+    font-size: 24px;
+    line-height: 1.3;
+    color: #fff;
+  }
+  /* Bento description: soft gray */
+  .bento-desc {
+    font-size: 0.875rem;
+    color: #9CA3AF;
+    line-height: 1.5;
+  }
+  /* Alliance-style font stack: use Plus Jakarta Sans (loaded) or Alliance if you add font files */
+  .font-alliance {
+    font-family: "Alliance No.2", "Alliance No.1", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  /* Midnight + faint radial gradient for depth */
+  .bg-midnight {
+    background-color: #0A0A0B;
+  }
+  .bg-midnight-aura {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(99, 102, 241, 0.06), transparent),
+      radial-gradient(ellipse 50% 30% at 10% 80%, rgba(59, 130, 246, 0.05), transparent),
+      #0A0A0B;
+  }
+  /* Spotlight: large blurry radial in center */
+  .bg-midnight-spotlight {
+    background:
+      radial-gradient(ellipse 100% 80% at 50% 50%, #1a1a2e 0%, transparent 55%),
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(99, 102, 241, 0.06), transparent),
+      radial-gradient(ellipse 50% 30% at 10% 80%, rgba(59, 130, 246, 0.05), transparent),
+      #0A0A0B;
+  }
+  /* How It Works stepper: glass panel + soft pop (works on light or dark bg) */
+  .stepper-glass {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.75rem;
+    transition: opacity 0.4s cubic-bezier(0.17, 0.55, 0.55, 1), transform 0.4s cubic-bezier(0.17, 0.55, 0.55, 1);
+  }
+  .stepper-glass.stepper-pop {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .stepper-glass.stepper-hidden {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Smooth scrolling - defined above on html */
+
+/* Glassmorphism */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, filter 0.4s ease;
+}
+
+/* Navbar with left & right notches - shorter width, centered */
+.glass-nav {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 24px) 100%,
+    24px 100%,
+    0 calc(100% - 16px)
+  );
+  border-radius: 0 0 12px 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(960px, calc(100% - 48px));
+  max-width: 960px;
+}
+
+/* Proper neon hover - tube glow + soft pulse */
+.glass-nav:hover {
+  border-width: 2px;
+  border-color: #22d3ee;
+  box-shadow:
+    0 0 5px #22d3ee,
+    0 0 10px #22d3ee,
+    0 0 20px rgba(34, 211, 238, 0.8),
+    0 0 40px rgba(34, 211, 238, 0.5),
+    0 0 60px rgba(34, 211, 238, 0.3),
+    inset 0 0 15px rgba(34, 211, 238, 0.15);
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.9)) drop-shadow(0 0 25px rgba(34, 211, 238, 0.5));
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 5px #22d3ee,
+      0 0 10px #22d3ee,
+      0 0 20px rgba(34, 211, 238, 0.8),
+      0 0 40px rgba(34, 211, 238, 0.5),
+      0 0 60px rgba(34, 211, 238, 0.3),
+      inset 0 0 15px rgba(34, 211, 238, 0.15);
+  }
+  50% {
+    box-shadow:
+      0 0 8px #22d3ee,
+      0 0 16px #22d3ee,
+      0 0 28px rgba(34, 211, 238, 0.9),
+      0 0 50px rgba(34, 211, 238, 0.6),
+      0 0 80px rgba(34, 211, 238, 0.35),
+      inset 0 0 20px rgba(34, 211, 238, 0.2);
+  }
+}
+
+/* Typing effect animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero video - responsive, zoomed/cropped */
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.hero-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.15);
+}
+@media (max-width: 640px) {
+  .hero-video-wrap video {
+    min-height: 100%;
+    min-width: 100%;
+    transform: scale(1.12);
+  }
+}
+
+/* Hero: deep dark-mode overlay with subtle bokeh + navy/charcoal */
+.hero-overlay-premium {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 20%, rgba(30, 41, 59, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(15, 23, 42, 0.35) 0%, transparent 45%),
+    radial-gradient(ellipse 50% 30% at 20% 70%, rgba(30, 41, 59, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(5, 5, 15, 0.2) 0%, transparent 35%),
+    linear-gradient(180deg, rgba(5, 5, 12, 0.85) 0%, rgba(15, 23, 42, 0.75) 40%, rgba(30, 41, 59, 0.7) 100%);
+  pointer-events: none;
+}
+/* Subtle glassmorphism vignette at edges */
+.hero-overlay-premium::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 50%, rgba(3, 7, 18, 0.4) 100%);
+  pointer-events: none;
+}
+
+/* Hero headline: premium gradient text (Apple-esque) */
+.hero-headline-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 50%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.03em;
+}
+
+/* Program-Aligned scroll track: explicit height so sticky child has room to pin (do not add overflow here) */
+.program-scroll-track {
+  display: block;
+  height: 400vh;
+  min-height: 400vh;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+  
+  /* Improve touch targets */
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
