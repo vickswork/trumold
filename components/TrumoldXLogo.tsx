@@ -16,9 +16,10 @@ export default function TrumoldXLogo({ className = '', size = 'md', animated = t
   }
 
   const xSizes = {
-    sm: 16,
-    md: 24,
-    lg: 36,
+    // Slightly larger than font size so the X visually matches cap height
+    sm: 22,
+    md: 32,
+    lg: 46,
   }
 
   return (

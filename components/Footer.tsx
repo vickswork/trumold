@@ -38,6 +38,7 @@ const capabilities = [
 const documents = [
   { label: 'Get Started', href: '/partner' },
   { label: 'Capabilities', href: '/capabilities' },
+  { label: 'Who We Serve', href: '/who-we-serve' },
   { label: 'About Us', href: '/about' },
   { label: 'How It Works', href: '/how-it-works' },
   { label: 'Trust Center', href: '#' },

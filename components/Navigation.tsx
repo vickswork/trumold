@@ -21,6 +21,9 @@ export default function Navigation() {
             <Link href="/capabilities" className="text-white hover:text-white/80 font-medium transition">
               Capabilities
             </Link>
+            <Link href="/who-we-serve" className="text-white hover:text-white/80 font-medium transition">
+              Who We Serve
+            </Link>
             <Link href="/how-it-works" className="text-white hover:text-white/80 font-medium transition">
               How It Works
             </Link>
@@ -55,6 +58,9 @@ export default function Navigation() {
           <div className="md:hidden py-4 space-y-4">
             <Link href="/capabilities" className="block text-white hover:text-white/80 font-medium">
               Capabilities
+            </Link>
+            <Link href="/who-we-serve" className="block text-white hover:text-white/80 font-medium">
+              Who We Serve
             </Link>
             <Link href="/how-it-works" className="block text-white hover:text-white/80 font-medium">
               How It Works
